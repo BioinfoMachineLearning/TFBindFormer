@@ -152,18 +152,20 @@ The revised dataset includes:
 The dataset archive is:
 
 ```text
-TFBindFormer_dataset_v1.1.0.tar
+TFBindFormer Dataset and Pretrained Models v1.1.2
+  --TFBindFormer_dataset_v1.1.2.tar.gz
+  --TFBindFormer_checkpoints_v1.1.2.tar.gz
 ```
 
 The dataset is available through Zenodo:
 
 ```text
-DOI: 10.5281/zenodo.23050978
+DOI: 10.5281/zenodo.25440735
 ```
 
 URL:
 
-https://doi.org/10.5281/zenodo.23050978
+https://doi.org/10.5281/zenodo.25440735
 
 ---
 
