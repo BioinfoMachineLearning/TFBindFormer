@@ -16,13 +16,13 @@ transcription factors**.
 ## Model Architecture
 
 <p align="center">
-  <img src="figures/arc.pdf" width="800">
+  <img src="figures/arc.png" width="800">
 </p>
 
 **Overview of TFBindFormer architecture.**
 
 <p align="center">
-  <img src="figures/Hybrid.pdf" width="650">
+  <img src="figures/Hybrid.png" width="650">
 </p>
 
 **Hybrid cross-attention module illustrating residue–nucleotide interactions.**
