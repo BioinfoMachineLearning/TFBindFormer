@@ -118,11 +118,11 @@ TFBindFormer/
 ```
 
 - **scripts/train.py**: Trains TFBindFormer using the revised dataset, cached DNA–TF pairs, fixed TF protein representations, and cell-type embeddings.
-- **scripts/eval.py**: Evaluates trained models on both seen-TF and unseen-TF datasets.
+- **scripts/eval_seentf.py**: Evaluates trained models on seen-TF datasets.
 - **scripts/extract_tf_embeddings.py**: Generates TF protein embeddings from amino-acid sequences and 3Di structural representations.
 - **scripts/reduce_or_pad_tf_embeddings.py**: Converts TF protein embeddings to the fixed-length representation used by TFBindFormer.
 - **scripts/generate_3di_tokens.sh**: Generates Foldseek-derived 3Di structural tokens from TF protein structures.
-- **scripts/per_task_metrics.py**: Computes task-level evaluation metrics from saved predictions.
+-  **scripts/eval_unseentf.py**: Evaluates trained models on unseen-TF datasets.
 - **src/architectures/**: Core TFBindFormer neural-network components and cross-attention modules.
 - **src/model.py**: PyTorch Lightning model wrapper for TFBindFormer.
 - **src/utils.py**: Dataset loading, cached-pair handling, and DataModule utilities.
@@ -133,8 +133,8 @@ TFBindFormer/
 
 ## Dataset
 
-The TFBindFormer v1.1.0 dataset contains the data required for model
-training, validation, seen-TF testing, and unseen-TF zero-shot evaluation.
+The TFBindFormer Dataset and Pretrained Models v1.1.2 contains the data required for model
+training, validation, seen-TF testing, and unseen-TF zero-shot evaluation and models used for evalution.
 
 The revised dataset includes:
 
@@ -148,6 +148,7 @@ The revised dataset includes:
 - Cell-type identifiers
 - Metadata describing TF/cell-type prediction tasks
 - Seen-TF and unseen-TF dataset partitions
+- Models used in the evaluation
 
 The dataset archive is:
 
@@ -255,14 +256,17 @@ are available on Zenodo.
 Dataset archive:
 
 ```text
-TFBindFormer_dataset_v1.1.0.tar
+TFBindFormer Dataset and Pretrained Models v1.1.2
+  --TFBindFormer_dataset_v1.1.2.tar.gz
+  --TFBindFormer_checkpoints_v1.1.2.tar.gz
+```
 ```
 
 Zenodo record:
 
 ```text
 
-https://doi.org/10.5281/zenodo.23050978
+https://doi.org/10.5281/zenodo.25440735
 ```
 
 After downloading the archive, place it under the TFBindFormer repository
@@ -272,7 +276,7 @@ directory and extract it:
 pwd
 # .../TFBindFormer
 
-tar -xf TFBindFormer_dataset_v1.1.0.tar
+tar -xf TFBindFormer_dataset_v1.1.2.tar.gz
 ```
 
 The provided files include the preprocessed DNA inputs, binding labels,
@@ -413,7 +417,7 @@ data/tf_data/fixed_length_200/
 ```
 
 These fixed-length embeddings and masks are then used directly by
-`train.py` and `eval.py`.
+`train.py`,`eval_seen.py` and `eval_unseen.py`.
 
 ## Training
 
@@ -490,7 +494,7 @@ pwd
 mkdir -p ....../results/seed_42/seenTF_eval
 
 CUDA_VISIBLE_DEVICES=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-nohup python eval.py \
+nohup python eval_seentf.py \
   --ckpt_path ....../results/ckpts/epoch=16-val/pr_auc=0.5694-val/loss=0.1102.ckpt \
   --test_dna_npy ....../data/dna_data/test/seen/test_data.npy \
   --test_labels_npy ....../data/dna_data/test/seen/test_labels.npy \
@@ -532,7 +536,7 @@ mkdir -p ....../results/seed_42/unseenTF_eval
 
 CUDA_VISIBLE_DEVICES=1 \
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-nohup python eval.py \
+nohup python eval_unseentf.py \
   --ckpt_path ....../results/ckpts/epoch=16-val/pr_auc=0.5694-val/loss=0.1102.ckpt \
   --test_dna_npy ....../data/dna_data/test/unseen/test_data.npy \
   --test_labels_npy ....../data/dna_data/test/unseen/test_labels.npy \
