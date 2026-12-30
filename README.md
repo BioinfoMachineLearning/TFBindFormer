@@ -97,10 +97,10 @@ distributed separately through Zenodo.
 TFBindFormer/
 ├── figures/
 ├── scripts/
-│   ├── eval.py
+│   ├── eval_seentf.py
 │   ├── extract_tf_embeddings.py
 │   ├── generate_3di_tokens.sh
-│   ├── per_task_metrics.py
+│   ├── eval_unseen.py
 │   ├── reduce_or_pad_tf_embeddings.py
 │   └── train.py
 ├── src/
